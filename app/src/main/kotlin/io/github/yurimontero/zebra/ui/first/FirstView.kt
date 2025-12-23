@@ -12,16 +12,19 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.skydoves.compose.stability.runtime.TraceRecomposition
 import io.github.yurimontero.zebra.data.models.DWOutputData
 import io.github.yurimontero.zebra.data.models.DWScannerState
+import io.github.yurimontero.zebra.ui.theme.ZebraTheme
 
+@TraceRecomposition
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun FirstView(
@@ -69,7 +72,8 @@ fun FirstView(
                         onEventSent(FirstContract.Event.OnSoftScanClick)
                     },
                     modifier = Modifier.width(128.dp),
-                    colors = ButtonDefaults.buttonColors().copy(containerColor = Color(0xFFDBB001))
+                    colors = ButtonDefaults.buttonColors()
+                        .copy(containerColor = MaterialTheme.colorScheme.primary)
                 ) {
                     Text(text = "Soft scan")
                 }
@@ -93,14 +97,16 @@ fun FirstView(
 )
 @Composable
 fun FirstViewPreview() {
-    val state = FirstContract.State(
-        scannedData = DWOutputData(
-            data = "123456789",
-            label = "LABEL-TYPE-CODE128"
-        ), scannerState = DWScannerState("ZebraCompose", "WAITING")
-    )
-    FirstView(
-        state = state,
-        onEventSent = {}
-    )
+    ZebraTheme {
+        val state = FirstContract.State(
+            scannedData = DWOutputData(
+                data = "123456789",
+                label = "LABEL-TYPE-CODE128"
+            ), scannerState = DWScannerState("ZebraCompose", "WAITING")
+        )
+        FirstView(
+            state = state,
+            onEventSent = {}
+        )
+    }
 }

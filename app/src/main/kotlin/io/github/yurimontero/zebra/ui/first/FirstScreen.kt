@@ -6,10 +6,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.skydoves.compose.stability.runtime.TraceRecomposition
 import io.github.yurimontero.zebra.data.ScanStateHolder
 import io.github.yurimontero.zebra.ui.base.SIDE_EFFECTS_KEY
 import io.github.yurimontero.zebra.utils.rememberFlowWithLifecycle
 
+@TraceRecomposition
 @Composable
 fun FirstScreen(
     viewModel: FirstViewModel,

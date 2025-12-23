@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import io.github.yurimontero.zebra.App
@@ -261,7 +260,7 @@ object DWCommunicationWrapper {
         ScanStateHolder.scanViewStatus.value = ScanViewState(
             dwOutputData = DWOutputData(data, label)
         )
-        Timber.w("$data $label")
+        Timber.i("$data $label")
     }
 
     // Function to handle DataWedge status result intents.

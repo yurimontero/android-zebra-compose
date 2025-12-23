@@ -3,6 +3,7 @@ package io.github.yurimontero.zebra
 import android.app.Application
 import android.utils.HyperlinkedLiteDebugTree
 import android.utils.setupCrashHandler
+import com.skydoves.compose.stability.runtime.ComposeStabilityAnalyzer
 import dagger.hilt.android.HiltAndroidApp
 import timber.log.Timber
 
@@ -26,6 +27,8 @@ class App : Application() {
         super.onCreate()
         // Initialize the instance variable when the application is created
         instance = this
+
+        ComposeStabilityAnalyzer.setEnabled(BuildConfig.DEBUG)
 
         if (BuildConfig.DEBUG) {
             Timber.plant(HyperlinkedLiteDebugTree())

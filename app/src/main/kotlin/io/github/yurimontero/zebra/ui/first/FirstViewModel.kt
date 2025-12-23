@@ -10,6 +10,7 @@ import io.github.yurimontero.zebra.scanner.ConfigurationManager
 import io.github.yurimontero.zebra.ui.base.BaseScreenModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -48,6 +49,7 @@ class FirstViewModel @Inject constructor(
 
         data.dwOutputData?.let { dwOutputData ->
             setState {
+                Timber.i(dwOutputData.data)
                 copy(scannedData = dwOutputData)
             }
         }

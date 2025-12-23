@@ -1,22 +1,25 @@
 [versions]
-agp = "8.13.0"
-activityCompose = "1.11.0"
-composeBom = "2025.09.00"
+agp = "8.13.2"
+activityCompose = "1.12.2"
+composeBom = "2025.12.01"
 coreKtx = "1.17.0"
 espressoCore = "3.7.0"
-kotlin = "2.2.20"
+kotlin = "2.3.0"
+kotlinMetadataJvm = "2.3.0"
 kotlinxSerializationCore = "1.9.0"
-hilt = "2.57.1"
+hilt = "2.57.2"
 hiltNavigationCompose = "1.3.0"
-ksp = "2.2.20-2.0.3"
+ksp = "2.3.3"
 junit = "4.13.2"
 junitVersion = "1.3.0"
-lifecycleRuntimeKtx = "2.9.4"
+lifecycleRuntimeKtx = "2.10.0"
 material = "1.13.0"
-material3 = "1.3.2"
-nav3Core = "1.0.0-alpha09"
-nav3LifecycleViewmodel = "1.0.0-alpha04"
-nav3Material = "1.0.0-alpha02"
+material3 = "1.4.0"
+materialKolor = "4.0.5"
+nav3Core = "1.0.0"
+nav3LifecycleViewmodel = "2.10.0"
+nav3Material = "1.0.0-alpha03"
+stability-analyzer = "0.6.5"
 timber = "5.0.1"
 
 [libraries]
@@ -34,6 +37,7 @@ androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-toolin
 androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlinMetadataJvm" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinxSerializationCore" }
@@ -46,6 +50,7 @@ androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecy
 androidx-material3-navigation3 = { group = "androidx.compose.material3.adaptive", name = "adaptive-navigation3", version.ref = "nav3Material" }
 # Timber
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+materialKolor = { module = "com.materialkolor:material-kolor", version.ref = "materialKolor" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -54,3 +59,4 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 jetbrains-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin"}
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+stability-analyzer = { id = "com.github.skydoves.compose.stability.analyzer", version.ref = "stability-analyzer" }

@@ -19,8 +19,10 @@ import io.github.yurimontero.zebra.data.DataWedgeConstant.VALUE_COMMAND_IDENTIFI
 import io.github.yurimontero.zebra.data.DataWedgeConstant.VALUE_COMMAND_IDENTIFIER_SCAN_PARAM
 import io.github.yurimontero.zebra.data.DataWedgeConstant.dwIntentCallLock
 import io.github.yurimontero.zebra.data.models.Symbology
+import org.koin.core.annotation.Single
 import timber.log.Timber
 
+@Single
 class ConfigurationManager {
 
     // Sends a broadcast intent to DataWedge API in a thread-safe manner using a lock.

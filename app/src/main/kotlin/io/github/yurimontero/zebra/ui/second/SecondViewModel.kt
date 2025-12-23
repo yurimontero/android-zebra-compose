@@ -4,19 +4,18 @@ import androidx.core.os.bundleOf
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.yurimontero.zebra.data.ScanStateHolder
 import io.github.yurimontero.zebra.data.models.DWScanner
 import io.github.yurimontero.zebra.scanner.ConfigurationManager
 import io.github.yurimontero.zebra.scanner.QueryManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import org.koin.android.annotation.KoinViewModel
 import kotlin.let
 import kotlin.to
 
-@HiltViewModel
-class SecondViewModel @Inject constructor(
+@KoinViewModel
+class SecondViewModel(
     private val configurationManager: ConfigurationManager,
     private val queryManager: QueryManager,
 ) : ViewModel() {

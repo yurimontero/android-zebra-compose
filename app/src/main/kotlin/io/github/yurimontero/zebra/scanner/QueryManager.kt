@@ -6,8 +6,10 @@ import io.github.yurimontero.zebra.data.DataWedgeConstant.ACTION_DATAWEDGE
 import io.github.yurimontero.zebra.data.DataWedgeConstant.EXTRA_ENUMERATE_SCANNERS
 import io.github.yurimontero.zebra.data.DataWedgeConstant.EXTRA_GET_DATAWEDGE_STATUS
 import io.github.yurimontero.zebra.data.DataWedgeConstant.dwIntentCallLock
+import org.koin.core.annotation.Single
 import timber.log.Timber
 
+@Single
 class QueryManager {
 
     // Sends a broadcast intent to DataWedge API in a thread-safe manner using a synchronization lock.

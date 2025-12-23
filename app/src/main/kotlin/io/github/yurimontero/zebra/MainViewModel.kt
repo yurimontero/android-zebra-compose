@@ -2,7 +2,6 @@ package io.github.yurimontero.zebra
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.yurimontero.zebra.data.DataWedgeConstant.POLLING_WAIT_DELAY
 import io.github.yurimontero.zebra.data.DataWedgeConstant.PROFILE_SWITCH
 import io.github.yurimontero.zebra.data.DataWedgeConstant.SCANNER_STATUS
@@ -15,10 +14,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
+import org.koin.android.annotation.KoinViewModel
 
-@HiltViewModel
-class MainViewModel @Inject constructor(
+@KoinViewModel
+class MainViewModel(
     private val queryManager: QueryManager,
     private val configurationManager: ConfigurationManager,
 ) : ViewModel() {
@@ -72,4 +71,3 @@ class MainViewModel @Inject constructor(
         DWCommunicationWrapper.registerReceivers()
     }
 }
-

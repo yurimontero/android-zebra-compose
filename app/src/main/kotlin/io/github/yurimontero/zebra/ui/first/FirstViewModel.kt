@@ -1,7 +1,6 @@
 package io.github.yurimontero.zebra.ui.first
 
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.yurimontero.zebra.data.DataWedgeConstant.PROFILE_SWITCH
 import io.github.yurimontero.zebra.data.DataWedgeConstant.SCANNER_STATUS
 import io.github.yurimontero.zebra.data.ScanStateHolder
@@ -10,11 +9,11 @@ import io.github.yurimontero.zebra.scanner.ConfigurationManager
 import io.github.yurimontero.zebra.ui.base.BaseScreenModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.koin.android.annotation.KoinViewModel
 import timber.log.Timber
-import javax.inject.Inject
 
-@HiltViewModel
-class FirstViewModel @Inject constructor(
+@KoinViewModel
+class FirstViewModel(
     private val configurationManager: ConfigurationManager,
 ) : BaseScreenModel<FirstContract.Event, FirstContract.State, FirstContract.Effect>() {
 
